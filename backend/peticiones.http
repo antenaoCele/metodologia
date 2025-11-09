@@ -1,0 +1,107 @@
+### Variables
+@baseUrl = http://127.0.0.1:8000
+
+### Root
+# Obtener mensaje de bienvenida
+GET {{baseUrl}}/clientes
+
+###
+### Categorías
+###
+
+# Obtener todas las categorías
+GET {{baseUrl}}/categorias/
+
+###
+
+# Crear una nueva categoría
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "nombre": "Gama Alta"
+}
+
+###
+
+# Actualizar una categoría (reemplaza 1 con un ID válido)
+PUT {{baseUrl}}/categorias/1
+Content-Type: application/json
+
+{
+  "nombre": "Gama Premium"
+}
+
+###
+
+# Eliminar una categoría (reemplaza 1 con un ID válido)
+DELETE {{baseUrl}}/categorias/1
+
+###
+### Celulares
+###
+
+# Obtener todos los celulares
+GET {{baseUrl}}/celulares
+
+###
+
+# Crear un nuevo celular
+POST {{baseUrl}}/celulares/
+Content-Type: application/json
+
+{
+  "marca": "Samsung",
+  "modelo": "Galaxy S23",
+  "precio": 999.99,
+  "ram": 8,
+  "almacenamiento": 256,
+  "camara_mp": 50,
+  "bateria_mah": 3900,
+  "imagen_url": "http://example.com/s23.jpg"
+}
+
+###
+### Clientes
+###
+
+# Obtener todos los clientes
+GET {{baseUrl}}/clientes/
+
+###
+
+# Crear un nuevo cliente
+POST {{baseUrl}}/clientes/
+Content-Type: application/json
+
+{
+  "nombre": "Exequiel",
+  "apellido": "Mendoza",
+  "correo": "exemendoza@gmail.com",
+  "telefono": "456754223",
+  "direccion": "Callesita 123"
+
+}
+
+###
+### Vendedores
+###
+
+# Obtener todos los vendedores
+GET {{baseUrl}}/vendedores/
+
+###
+
+# Crear un nuevo vendedor
+POST {{baseUrl}}/vendedores/
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "apellido": "Gomez",
+  "telefono": "23456543245"
+}
+
+###
+### NOTA: Las rutas para obtener por ID, actualizar y eliminar para celulares, clientes, usuarios y vendedores
+### siguen el mismo patrón que en categorías. Por ejemplo: GET {{baseUrl}}/celulares/1
