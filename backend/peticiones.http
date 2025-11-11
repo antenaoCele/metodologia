@@ -80,7 +80,6 @@ Content-Type: application/json
   "correo": "exemendoza@gmail.com",
   "telefono": "456754223",
   "direccion": "Callesita 123"
-
 }
 
 ###
@@ -97,10 +96,15 @@ POST {{baseUrl}}/vendedores/
 Content-Type: application/json
 
 {
-  "nombre": "Ana",
-  "apellido": "Gomez",
-  "telefono": "23456543245"
+  "nombre": "cele",
+  "apellido": "antenao",
+  "telefono": "234565432",
+  "email": "cele@gmail.com",
+  "password": "hola123"
 }
+
+###,
+  
 
 ###
 ### NOTA: Las rutas para obtener por ID, actualizar y eliminar para celulares, clientes, usuarios y vendedores
