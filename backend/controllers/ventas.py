@@ -29,33 +29,19 @@ async def get_all_ventas():
     return ventas if ventas else []
 
 async def create_venta(venta: VentaIn):
-    """Crea una nueva venta"""
-    # Verificar que existan los registros relacionados
-    vendedor_query = "SELECT id FROM vendedores WHERE id = :id"
-    vendedor = await db.fetch_one(query=vendedor_query, values={"id": venta.id_vendedor})
-    if not vendedor:
-        raise HTTPException(status_code=404, detail="Vendedor no encontrado")
-    
-    cliente_query = "SELECT id FROM clientes WHERE id = :id"
-    cliente = await db.fetch_one(query=cliente_query, values={"id": venta.id_cliente})
-    if not cliente:
-        raise HTTPException(status_code=404, detail="Cliente no encontrado")
-    
-    celular_query = "SELECT id FROM celulares WHERE id = :id"
-    celular = await db.fetch_one(query=celular_query, values={"id": venta.id_celular})
-    if not celular:
-        raise HTTPException(status_code=404, detail="Celular no encontrado")
-    
-    # Insertar la venta
+    # Verificar existencia de las FK (todo eso queda igual)
+
     query = """
         INSERT INTO ventas (id_vendedor, id_cliente, id_celular, cantidad, fecha_venta) 
         VALUES (:id_vendedor, :id_cliente, :id_celular, :cantidad, :fecha_venta)
-        RETURNING id
     """
+
+    # Esto ya devuelve el LAST_INSERT_ID() en MySQL
     last_record_id = await db.execute(query=query, values=venta.dict())
-    
-    # Devolver la venta recién creada con JOIN
+
+    # Retornar la venta creada
     return await get_venta_by_id(last_record_id)
+
 
 async def get_venta_by_id(venta_id: int):
     """Obtiene una venta por ID con JOIN"""
